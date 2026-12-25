@@ -1,0 +1,816 @@
+{
+  "generated_at": "2026-12-25 10:37 UTC",
+  "mode": "bm25",
+  "top_k": 5,
+  "llm_evaluated": false,
+  "total_questions": 28,
+  "indexed_chunks": 115,
+  "summary": {
+    "hit_rate_at_k": 1.0,
+    "precision_at_k": 0.872,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "answer_keyword_accuracy": 1.0,
+    "abstention_accuracy": 1.0,
+    "pass_rate": 1.0
+  },
+  "config_comparison": [
+    {
+      "name": "BM25 (Top-3)",
+      "mode": "bm25",
+      "top_k": 3,
+      "hit_rate_at_k": 1.0,
+      "precision_at_k": 0.96,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer_keyword_accuracy": 0.9933,
+      "abstention_accuracy": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "name": "BM25 (Top-5)",
+      "mode": "bm25",
+      "top_k": 5,
+      "hit_rate_at_k": 1.0,
+      "precision_at_k": 0.872,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer_keyword_accuracy": 1.0,
+      "abstention_accuracy": 1.0,
+      "pass_rate": 1.0
+    },
+    {
+      "name": "BM25 (Top-7)",
+      "mode": "bm25",
+      "top_k": 7,
+      "hit_rate_at_k": 1.0,
+      "precision_at_k": 0.8286,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "answer_keyword_accuracy": 1.0,
+      "abstention_accuracy": 1.0,
+      "pass_rate": 1.0
+    }
+  ],
+  "results": [
+    {
+      "id": "q01",
+      "type": "direct_factual",
+      "question": "What is the minimum fixed deposit amount on FinBase?",
+      "expected_sources": [
+        "sample_1.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf"
+      ],
+      "expected_facts": [
+        "1,000",
+        "50,00,000"
+      ],
+      "matched_facts": [
+        "1,000",
+        "50,00,000"
+      ],
+      "abstained": false,
+      "confidence": 0.8625,
+      "passed": true
+    },
+    {
+      "id": "q02",
+      "type": "comparison",
+      "question": "What is the difference between regular and senior citizen FD interest rates for a 1-year deposit?",
+      "expected_sources": [
+        "sample_1.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf"
+      ],
+      "expected_facts": [
+        "7.50%",
+        "8.00%",
+        "0.50%"
+      ],
+      "matched_facts": [
+        "7.50%",
+        "8.00%",
+        "0.50%"
+      ],
+      "abstained": false,
+      "confidence": 0.835,
+      "passed": true
+    },
+    {
+      "id": "q03",
+      "type": "conditional",
+      "question": "What penalty applies if I break my fixed deposit within 7 days vs after 7 days?",
+      "expected_sources": [
+        "sample_1.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_6.pdf",
+        "sample_1.pdf",
+        "sample_2.pdf"
+      ],
+      "expected_facts": [
+        "1.00%",
+        "zero interest",
+        "7 days"
+      ],
+      "matched_facts": [
+        "1.00%",
+        "zero interest",
+        "7 days"
+      ],
+      "abstained": false,
+      "confidence": 0.8167,
+      "passed": true
+    },
+    {
+      "id": "q04",
+      "type": "numerical",
+      "question": "What is the TDS threshold and non-PAN TDS deduction rate on FD interest?",
+      "expected_sources": [
+        "sample_1.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_4.pdf"
+      ],
+      "expected_facts": [
+        "40,000",
+        "50,000",
+        "10%",
+        "20%"
+      ],
+      "matched_facts": [
+        "40,000",
+        "50,000",
+        "10%",
+        "20%"
+      ],
+      "abstained": false,
+      "confidence": 0.8429,
+      "passed": true
+    },
+    {
+      "id": "q05",
+      "type": "direct_factual",
+      "question": "What is the minimum amount to start a Mutual Fund SIP and buy 24K digital gold?",
+      "expected_sources": [
+        "sample_1.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf"
+      ],
+      "expected_facts": [
+        "100",
+        "10"
+      ],
+      "matched_facts": [
+        "100",
+        "10"
+      ],
+      "abstained": false,
+      "confidence": 0.835,
+      "passed": true
+    },
+    {
+      "id": "q06",
+      "type": "conditional",
+      "question": "What are the UPI transfer limits after resetting my UPI PIN?",
+      "expected_sources": [
+        "sample_2.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_4.pdf",
+        "sample_3.pdf",
+        "sample_2.pdf"
+      ],
+      "expected_facts": [
+        "5,000",
+        "24 hours",
+        "1,00,000"
+      ],
+      "matched_facts": [
+        "5,000",
+        "24 hours",
+        "1,00,000"
+      ],
+      "abstained": false,
+      "confidence": 0.9083,
+      "passed": true
+    },
+    {
+      "id": "q07",
+      "type": "paraphrased",
+      "question": "How long before money from a failed UPI payment is returned to my account?",
+      "expected_sources": [
+        "sample_2.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf"
+      ],
+      "expected_facts": [
+        "t+2",
+        "100"
+      ],
+      "matched_facts": [
+        "t+2",
+        "100"
+      ],
+      "abstained": false,
+      "confidence": 0.8328,
+      "passed": true
+    },
+    {
+      "id": "q08",
+      "type": "direct_factual",
+      "question": "Why did my UPI payment fail with response code U69?",
+      "expected_sources": [
+        "sample_2.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf"
+      ],
+      "expected_facts": [
+        "u69",
+        "timeout"
+      ],
+      "matched_facts": [
+        "u69",
+        "timeout"
+      ],
+      "abstained": false,
+      "confidence": 1.0,
+      "passed": true
+    },
+    {
+      "id": "q09",
+      "type": "numerical",
+      "question": "Within how many days must I report an unauthorized merchant debit and when is provisional credit issued?",
+      "expected_sources": [
+        "sample_2.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_6.pdf",
+        "sample_2.pdf"
+      ],
+      "expected_facts": [
+        "3 calendar days",
+        "7 working days"
+      ],
+      "matched_facts": [
+        "3 calendar days",
+        "7 working days"
+      ],
+      "abstained": false,
+      "confidence": 0.89,
+      "passed": true
+    },
+    {
+      "id": "q10",
+      "type": "direct_factual",
+      "question": "What is the annual fee and cashback on the FinBase Neo Credit Card?",
+      "expected_sources": [
+        "sample_3.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf"
+      ],
+      "expected_facts": [
+        "lifetime free",
+        "1.0%",
+        "fuel"
+      ],
+      "matched_facts": [
+        "lifetime free",
+        "1.0%",
+        "fuel"
+      ],
+      "abstained": false,
+      "confidence": 1.0,
+      "passed": true
+    },
+    {
+      "id": "q11",
+      "type": "comparison",
+      "question": "Compare the annual fee waiver and foreign currency markup of FinBase Luxe and Metal credit cards.",
+      "expected_sources": [
+        "sample_3.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf"
+      ],
+      "expected_facts": [
+        "999",
+        "1,20,000",
+        "1.50%",
+        "4,999",
+        "5,00,000",
+        "1.00%"
+      ],
+      "matched_facts": [
+        "999",
+        "1,20,000",
+        "1.50%",
+        "4,999",
+        "5,00,000",
+        "1.00%"
+      ],
+      "abstained": false,
+      "confidence": 0.9,
+      "passed": true
+    },
+    {
+      "id": "q12",
+      "type": "numerical",
+      "question": "How is the Minimum Amount Due calculated and what is the APR on unpaid credit card bills?",
+      "expected_sources": [
+        "sample_3.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_5.pdf"
+      ],
+      "expected_facts": [
+        "5%",
+        "250",
+        "3.49%",
+        "41.88%"
+      ],
+      "matched_facts": [
+        "5%",
+        "250",
+        "3.49%",
+        "41.88%"
+      ],
+      "abstained": false,
+      "confidence": 0.9389,
+      "passed": true
+    },
+    {
+      "id": "q13",
+      "type": "conditional",
+      "question": "What is the interest-free grace period on FinBase credit cards and when does it apply?",
+      "expected_sources": [
+        "sample_3.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_1.pdf",
+        "sample_3.pdf"
+      ],
+      "expected_facts": [
+        "45",
+        "50",
+        "full"
+      ],
+      "matched_facts": [
+        "45",
+        "50",
+        "full"
+      ],
+      "abstained": false,
+      "confidence": 0.9083,
+      "passed": true
+    },
+    {
+      "id": "q14",
+      "type": "direct_factual",
+      "question": "Is the FinBase Digital Savings Account a zero-balance account?",
+      "expected_sources": [
+        "sample_4.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_4.pdf"
+      ],
+      "expected_facts": [
+        "zero",
+        "no minimum average balance"
+      ],
+      "matched_facts": [
+        "zero",
+        "no minimum average balance"
+      ],
+      "abstained": false,
+      "confidence": 1.0,
+      "passed": true
+    },
+    {
+      "id": "q15",
+      "type": "numerical",
+      "question": "What interest rate slabs apply to a savings account balance above \u20b910,00,000?",
+      "expected_sources": [
+        "sample_4.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_5.pdf",
+        "sample_1.pdf"
+      ],
+      "expected_facts": [
+        "3.50%",
+        "6.00%",
+        "7.00%"
+      ],
+      "matched_facts": [
+        "3.50%",
+        "6.00%",
+        "7.00%"
+      ],
+      "abstained": false,
+      "confidence": 0.95,
+      "passed": true
+    },
+    {
+      "id": "q16",
+      "type": "numerical",
+      "question": "How many free ATM withdrawals are allowed each month and what is the fee after that?",
+      "expected_sources": [
+        "sample_4.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_5.pdf",
+        "sample_3.pdf"
+      ],
+      "expected_facts": [
+        "5",
+        "3",
+        "21"
+      ],
+      "matched_facts": [
+        "5",
+        "3",
+        "21"
+      ],
+      "abstained": false,
+      "confidence": 0.7556,
+      "passed": true
+    },
+    {
+      "id": "q17",
+      "type": "direct_factual",
+      "question": "What are the charges for IMPS, NEFT, and RTGS transfers on a savings account?",
+      "expected_sources": [
+        "sample_4.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_4.pdf",
+        "sample_5.pdf",
+        "sample_4.pdf"
+      ],
+      "expected_facts": [
+        "free",
+        "5,00,000"
+      ],
+      "matched_facts": [
+        "free",
+        "5,00,000"
+      ],
+      "abstained": false,
+      "confidence": 1.0,
+      "passed": true
+    },
+    {
+      "id": "q18",
+      "type": "multi_condition",
+      "question": "What is the minimum age, monthly salary, and CIBIL score required for a salaried personal loan?",
+      "expected_sources": [
+        "sample_5.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf"
+      ],
+      "expected_facts": [
+        "21",
+        "25,000",
+        "720"
+      ],
+      "matched_facts": [
+        "21",
+        "25,000",
+        "720"
+      ],
+      "abstained": false,
+      "confidence": 0.835,
+      "passed": true
+    },
+    {
+      "id": "q19",
+      "type": "numerical",
+      "question": "What is the personal loan processing fee and its minimum and maximum limits?",
+      "expected_sources": [
+        "sample_5.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf"
+      ],
+      "expected_facts": [
+        "1.5%",
+        "1,000",
+        "15,000",
+        "18%"
+      ],
+      "matched_facts": [
+        "1.5%",
+        "1,000",
+        "15,000",
+        "18%"
+      ],
+      "abstained": false,
+      "confidence": 0.8625,
+      "passed": true
+    },
+    {
+      "id": "q20",
+      "type": "conditional",
+      "question": "What is the foreclosure charge if I close my personal loan within 18 months vs after 24 months?",
+      "expected_sources": [
+        "sample_5.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf"
+      ],
+      "expected_facts": [
+        "3%",
+        "1.5%",
+        "6 months"
+      ],
+      "matched_facts": [
+        "3%",
+        "1.5%",
+        "6 months"
+      ],
+      "abstained": false,
+      "confidence": 0.9,
+      "passed": true
+    },
+    {
+      "id": "q21",
+      "type": "numerical",
+      "question": "What are the personal loan APR tiers based on CIBIL score?",
+      "expected_sources": [
+        "sample_5.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf"
+      ],
+      "expected_facts": [
+        "10.49%",
+        "12.00%",
+        "14.00%",
+        "780"
+      ],
+      "matched_facts": [
+        "10.49%",
+        "12.00%",
+        "14.00%",
+        "780"
+      ],
+      "abstained": false,
+      "confidence": 0.7643,
+      "passed": true
+    },
+    {
+      "id": "q22",
+      "type": "direct_factual",
+      "question": "What Officially Valid Documents are accepted for KYC?",
+      "expected_sources": [
+        "sample_6.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf"
+      ],
+      "expected_facts": [
+        "aadhaar",
+        "pan",
+        "passport",
+        "driving license",
+        "voter id"
+      ],
+      "matched_facts": [
+        "aadhaar",
+        "pan",
+        "passport",
+        "driving license",
+        "voter id"
+      ],
+      "abstained": false,
+      "confidence": 1.0,
+      "passed": true
+    },
+    {
+      "id": "q23",
+      "type": "multi_condition",
+      "question": "What are the requirements and operating hours for Video KYC?",
+      "expected_sources": [
+        "sample_6.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf"
+      ],
+      "expected_facts": [
+        "pan card",
+        "blank white",
+        "9:00 am",
+        "8:00 pm"
+      ],
+      "matched_facts": [
+        "pan card",
+        "blank white",
+        "9:00 am",
+        "8:00 pm"
+      ],
+      "abstained": false,
+      "confidence": 0.89,
+      "passed": true
+    },
+    {
+      "id": "q24",
+      "type": "conditional",
+      "question": "What is the customer fraud liability if reported within 3 days vs 4 to 7 days?",
+      "expected_sources": [
+        "sample_6.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_2.pdf",
+        "sample_2.pdf",
+        "sample_1.pdf"
+      ],
+      "expected_facts": [
+        "zero liability",
+        "3 calendar days",
+        "5,000"
+      ],
+      "matched_facts": [
+        "zero liability",
+        "3 calendar days",
+        "5,000"
+      ],
+      "abstained": false,
+      "confidence": 0.9214,
+      "passed": true
+    },
+    {
+      "id": "q25",
+      "type": "direct_factual",
+      "question": "When does a FinBase account become inactive or dormant, and what is the fraud helpline number?",
+      "expected_sources": [
+        "sample_6.pdf"
+      ],
+      "retrieved_sources": [
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf",
+        "sample_6.pdf"
+      ],
+      "expected_facts": [
+        "12",
+        "24",
+        "1800-346-2273"
+      ],
+      "matched_facts": [
+        "12",
+        "24",
+        "1800-346-2273"
+      ],
+      "abstained": false,
+      "confidence": 0.7643,
+      "passed": true
+    },
+    {
+      "id": "q26",
+      "type": "unanswerable",
+      "question": "Does FinBase provide a home loan with a 30-year tenure?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf",
+        "sample_5.pdf"
+      ],
+      "expected_facts": [],
+      "matched_facts": [],
+      "abstained": true,
+      "confidence": 0.5247,
+      "passed": true
+    },
+    {
+      "id": "q27",
+      "type": "unanswerable",
+      "question": "What are the premiums and claim process for FinBase health insurance plans?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "sample_1.pdf",
+        "sample_6.pdf",
+        "sample_4.pdf",
+        "sample_2.pdf"
+      ],
+      "expected_facts": [],
+      "matched_facts": [],
+      "abstained": true,
+      "confidence": 0.3228,
+      "passed": true
+    },
+    {
+      "id": "q28",
+      "type": "unanswerable",
+      "question": "What is the annual rental fee for a FinBase safe deposit locker facility?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_3.pdf",
+        "sample_1.pdf",
+        "sample_1.pdf"
+      ],
+      "expected_facts": [],
+      "matched_facts": [],
+      "abstained": true,
+      "confidence": 0.3963,
+      "passed": true
+    }
+  ]
+}
