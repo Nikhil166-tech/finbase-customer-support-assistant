@@ -259,17 +259,21 @@ python -m app.evaluation.evaluate --with-llm
 
 ## Evaluation Results
 
-The committed [results.json](backend/app/evaluation/results.json) was measured against **28 curated questions** (25 answerable across all 6 PDFs + 3 unanswerable) using the **offline BM25 retrieval index (115 deduplicated chunks)** before adding a live `GEMINI_API_KEY`:
+The committed [results.json](backend/app/evaluation/results.json) was measured against **28 curated questions** (25 answerable across all 6 PDFs + 3 unanswerable) across **115 deduplicated chunks** with live Gemini embeddings (`gemini-embedding-001`, 768-d) indexed in ChromaDB:
 
 | Configuration | Top-K | Hit Rate@K | Precision@K | Recall@K | MRR | Key Fact Match | Abstention |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | BM25 (Top-3) | 3 | 100.0% | 96.0% | 100.0% | 1.000 | 99.3% | 100.0% |
-| **BM25 (Top-5)** | **5** | **100.0%** | **87.2%** | **100.0%** | **1.000** | **100.0%** | **100.0%** |
+| BM25 (Top-5) | 5 | 100.0% | 87.2% | 100.0% | 1.000 | 100.0% | 100.0% |
 | BM25 (Top-7) | 7 | 100.0% | 82.9% | 100.0% | 1.000 | 100.0% | 100.0% |
+| Dense ChromaDB (Top-5) | 5 | 100.0% | 91.2% | 100.0% | 1.000 | 100.0% | 100.0% |
+| **Hybrid RRF (Top-5)** | **5** | **100.0%** | **92.8%** | **100.0%** | **1.000** | **100.0%** | **100.0%** |
 
-**Why Top-5?** Moving from Top-3 to Top-5 raised key-fact coverage from 99.3% to 100.0% without pulling in the extra noise/token cost seen at Top-7 (where precision dropped to 82.9%).
+**Key findings:**
+- **Hybrid RRF outperforms both single-channel retrievers at Top-5:** **92.8%** Precision@5 vs **91.2%** Dense-only (+1.6 pp) and **87.2%** BM25-only (+5.6 pp), while keeping **100.0%** Hit Rate, Recall, MRR, Key Fact Match, and Abstention accuracy.
+- **Top-K trade-off:** Moving BM25 from Top-3 to Top-5 raises key-fact coverage from 99.3% to 100.0% without adding the extra noise/token cost seen at Top-7 (where precision drops to 82.9%).
 
-> Run `python -m app.ingest` followed by `python -m app.evaluation.evaluate --with-llm` with your `GEMINI_API_KEY` to append Dense ChromaDB and Hybrid RRF rows plus end-to-end LLM answer scoring to the dashboard.
+> To also score end-to-end generated Gemini answers on top of retrieval, run `python -m app.evaluation.evaluate --with-llm` inside `backend/`.
 
 ## Deployment
 

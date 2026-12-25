@@ -75,15 +75,23 @@ def run_ingestion(bm25_only: bool = False, force: bool = False) -> dict:
         )
 
         prev_entry = manifest.get(source, {})
-        needs_dense = use_dense and (
-            force
-            or prev_entry.get("sha256") != doc_hash
-            or prev_entry.get("embedding_model") != settings.gemini_embedding_model
-            or prev_entry.get("embedding_dim") != settings.embedding_dimension
-            or prev_entry.get("chunk_size") != settings.chunk_size
-            or prev_entry.get("chunk_overlap") != settings.chunk_overlap
-            or not prev_entry.get("dense_indexed", False)
+        existing_dense_count = 0
+        if use_dense and not force:
+            try:
+                existing_dense_count = len(
+                    store.collection.get(where={"source": source}, include=[])["ids"]
+                )
+            except Exception:
+                existing_dense_count = 0
+
+        already_in_chroma = (
+            existing_dense_count == len(chunks)
+            and prev_entry.get("sha256") == doc_hash
+            and prev_entry.get("embedding_model") == settings.gemini_embedding_model
+            and prev_entry.get("embedding_dim") == settings.embedding_dimension
         )
+
+        needs_dense = use_dense and (force or not already_in_chroma)
 
         if needs_dense:
             texts = [c["text"] for c in chunks]
@@ -92,7 +100,7 @@ def run_ingestion(bm25_only: bool = False, force: bool = False) -> dict:
             totals["dense_indexed_docs"] += 1
             dense_indexed = True
         else:
-            dense_indexed = bool(prev_entry.get("dense_indexed", False))
+            dense_indexed = bool(already_in_chroma or prev_entry.get("dense_indexed", False))
 
         manifest[source] = {
             "sha256": doc_hash,
@@ -103,9 +111,10 @@ def run_ingestion(bm25_only: bool = False, force: bool = False) -> dict:
             "chunk_overlap": settings.chunk_overlap,
             "dense_indexed": dense_indexed,
         }
+        # Persist progress per PDF so an API error mid-run keeps prior work recorded.
+        store.save_manifest(manifest)
 
     store.save_chunks(all_chunks)
-    store.save_manifest(manifest)
     totals["chunks"] = len(all_chunks)
 
     logger.info("Ingestion complete: %s", totals)
