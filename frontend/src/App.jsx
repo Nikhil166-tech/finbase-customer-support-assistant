@@ -1,11 +1,12 @@
-import { AlertCircle } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { AlertCircle, FileText } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import ChatInput from './components/ChatInput'
 import ChatMessage from './components/ChatMessage'
 import EvaluationView from './components/EvaluationView'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import SuggestedQuestions from './components/SuggestedQuestions'
+import { CATEGORIES, CATEGORY_BY_ID } from './data/categories'
 import {
   fetchEvaluation,
   fetchHealth,
@@ -14,18 +15,22 @@ import {
   streamChatMessage,
 } from './services/api'
 
-const CATEGORY_LABELS = {
-  '': 'All Products',
-  fixed_deposits_wealth: 'Fixed Deposits & Wealth',
-  payments_upi: 'Payments & UPI',
-  credit_cards: 'Credit Cards',
-  savings_banking: 'Savings Accounts',
-  personal_loans: 'Personal Loans',
-  kyc_security: 'KYC & Security',
+function makeSessionId(categoryId) {
+  const prefix = categoryId || 'all'
+  return `sess_${prefix}_${Math.random().toString(36).slice(2, 9)}`
 }
 
-function makeSessionId() {
-  return `sess_${Math.random().toString(36).slice(2, 10)}`
+function createInitialSessions() {
+  return Object.fromEntries(
+    CATEGORIES.map((cat) => [
+      cat.id,
+      {
+        conversationId: makeSessionId(cat.id),
+        messages: [],
+        error: '',
+      },
+    ])
+  )
 }
 
 export default function App() {
@@ -35,14 +40,30 @@ export default function App() {
   const [evalLoading, setEvalLoading] = useState(false)
   const [evalError, setEvalError] = useState('')
 
-  const [conversationId, setConversationId] = useState(makeSessionId)
   const [selectedCategory, setSelectedCategory] = useState('')
+  const [sessionsByCategory, setSessionsByCategory] = useState(createInitialSessions)
+  const [sendingByCategory, setSendingByCategory] = useState({})
   const [sidebarOpen, setSidebarOpen] = useState(false)
-
-  const [messages, setMessages] = useState([])
-  const [isSending, setIsSending] = useState(false)
-  const [error, setError] = useState('')
   const scrollRef = useRef(null)
+
+  const activeCategory = CATEGORY_BY_ID[selectedCategory] || CATEGORIES[0]
+  const activeSession = sessionsByCategory[selectedCategory]
+  const isSending = Boolean(sendingByCategory[selectedCategory])
+
+  const messageCounts = useMemo(() => {
+    const counts = {}
+    for (const cat of CATEGORIES) {
+      counts[cat.id] = sessionsByCategory[cat.id]?.messages.length || 0
+    }
+    return counts
+  }, [sessionsByCategory])
+
+  const updateSession = (catId, updater) => {
+    setSessionsByCategory((prev) => ({
+      ...prev,
+      [catId]: typeof updater === 'function' ? updater(prev[catId]) : { ...prev[catId], ...updater },
+    }))
+  }
 
   const refreshHealth = async () => {
     try {
@@ -81,18 +102,23 @@ export default function App() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
     }
-  }, [messages, isSending])
+  }, [selectedCategory, activeSession.messages, isSending])
 
-  const handleNewChat = async () => {
-    const oldId = conversationId
-    setMessages([])
-    setError('')
-    setConversationId(makeSessionId())
+  const handleNewChat = () => {
+    const catId = selectedCategory
+    const oldId = sessionsByCategory[catId].conversationId
+    updateSession(catId, {
+      conversationId: makeSessionId(catId),
+      messages: [],
+      error: '',
+    })
     resetConversation(oldId).catch(() => {})
   }
 
   const handleSend = async (question) => {
-    setError('')
+    // Capture workspace ID so mid-stream tab switches never leak messages across categories.
+    const catId = selectedCategory
+    const conversationId = sessionsByCategory[catId].conversationId
     const userMsg = { id: `u_${Date.now()}`, role: 'user', content: question }
     const botId = `a_${Date.now()}`
     const botPlaceholder = {
@@ -108,20 +134,27 @@ export default function App() {
       latencyMs: null,
     }
 
-    setMessages((prev) => [...prev, userMsg, botPlaceholder])
-    setIsSending(true)
+    updateSession(catId, (sess) => ({
+      ...sess,
+      error: '',
+      messages: [...sess.messages, userMsg, botPlaceholder],
+    }))
+    setSendingByCategory((prev) => ({ ...prev, [catId]: true }))
 
     const updateBot = (patch) => {
-      setMessages((prev) =>
-        prev.map((m) => (m.id === botId ? { ...m, ...(typeof patch === 'function' ? patch(m) : patch) } : m))
-      )
+      updateSession(catId, (sess) => ({
+        ...sess,
+        messages: sess.messages.map((m) =>
+          m.id === botId ? { ...m, ...(typeof patch === 'function' ? patch(m) : patch) } : m
+        ),
+      }))
     }
 
     try {
       let streamFailed = false
       try {
         await streamChatMessage(
-          { question, conversationId, categoryFilter: selectedCategory },
+          { question, conversationId, categoryFilter: catId },
           {
             onMeta: (meta) => {
               updateBot({
@@ -147,11 +180,10 @@ export default function App() {
         )
       } catch (streamErr) {
         if (streamFailed) throw streamErr
-        // Fallback to standard POST /api/chat if streaming fails mid-flight
         const res = await sendChatMessage({
           question,
           conversationId,
-          categoryFilter: selectedCategory,
+          categoryFilter: catId,
         })
         updateBot({
           content: res.answer,
@@ -166,10 +198,13 @@ export default function App() {
       }
       refreshHealth()
     } catch (err) {
-      setMessages((prev) => prev.filter((m) => m.id !== botId))
-      setError(err.message || 'Unable to reach FinBase backend. Please try again.')
+      updateSession(catId, (sess) => ({
+        ...sess,
+        messages: sess.messages.filter((m) => m.id !== botId),
+        error: err.message || 'Unable to reach FinBase backend. Please try again.',
+      }))
     } finally {
-      setIsSending(false)
+      setSendingByCategory((prev) => ({ ...prev, [catId]: false }))
     }
   }
 
@@ -189,23 +224,41 @@ export default function App() {
             <Sidebar
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
+              messageCounts={messageCounts}
               health={health}
               isOpen={sidebarOpen}
               onClose={() => setSidebarOpen(false)}
             />
             <main className="chat-panel">
+              <div className="workspace-banner">
+                <div className="workspace-banner-left">
+                  <span className="workspace-title">{activeCategory.shortLabel}</span>
+                  <span className="workspace-source">
+                    <FileText size={12} />
+                    {activeCategory.sourceLabel}
+                  </span>
+                </div>
+                <span className="workspace-count">
+                  {activeSession.messages.length === 0
+                    ? 'New chat'
+                    : `${activeSession.messages.length} messages`}
+                </span>
+              </div>
+
               <div className="chat-scroll" ref={scrollRef}>
                 <div className="chat-container">
-                  {messages.length === 0 ? (
-                    <SuggestedQuestions onSelect={handleSend} />
+                  {activeSession.messages.length === 0 ? (
+                    <SuggestedQuestions category={activeCategory} onSelect={handleSend} />
                   ) : (
-                    messages.map((msg) => <ChatMessage key={msg.id} message={msg} />)
+                    activeSession.messages.map((msg) => (
+                      <ChatMessage key={msg.id} message={msg} />
+                    ))
                   )}
 
-                  {error && (
+                  {activeSession.error && (
                     <div className="error-banner" role="alert">
                       <AlertCircle size={16} />
-                      <span>{error}</span>
+                      <span>{activeSession.error}</span>
                     </div>
                   )}
                 </div>
@@ -213,7 +266,7 @@ export default function App() {
               <ChatInput
                 onSend={handleSend}
                 disabled={isSending}
-                selectedCategoryLabel={CATEGORY_LABELS[selectedCategory] || 'All Products'}
+                selectedCategoryLabel={activeCategory.shortLabel}
               />
             </main>
           </>

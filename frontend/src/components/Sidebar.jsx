@@ -8,20 +8,22 @@ import {
   Smartphone,
   Wallet,
 } from 'lucide-react'
+import { CATEGORIES } from '../data/categories'
 
-const CATEGORIES = [
-  { id: '', label: 'All Products', icon: Layers },
-  { id: 'fixed_deposits_wealth', label: 'Fixed Deposits', icon: PiggyBank },
-  { id: 'payments_upi', label: 'Payments & UPI', icon: Smartphone },
-  { id: 'credit_cards', label: 'Credit Cards', icon: CreditCard },
-  { id: 'savings_banking', label: 'Savings Accounts', icon: Landmark },
-  { id: 'personal_loans', label: 'Personal Loans', icon: Wallet },
-  { id: 'kyc_security', label: 'KYC & Security', icon: ShieldCheck },
-]
+const ICON_BY_ID = {
+  '': Layers,
+  fixed_deposits_wealth: PiggyBank,
+  payments_upi: Smartphone,
+  credit_cards: CreditCard,
+  savings_banking: Landmark,
+  personal_loans: Wallet,
+  kyc_security: ShieldCheck,
+}
 
 export default function Sidebar({
   selectedCategory,
   onSelectCategory,
+  messageCounts,
   health,
   isOpen,
   onClose,
@@ -29,21 +31,30 @@ export default function Sidebar({
   return (
     <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
       <div>
-        <div className="sidebar-section-title">Knowledge Base Scope</div>
+        <div className="sidebar-section-title">Product Workspaces</div>
         <div className="category-list">
-          {CATEGORIES.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id || 'all'}
-              className={`category-btn ${selectedCategory === id ? 'active' : ''}`}
-              onClick={() => {
-                onSelectCategory(id)
-                onClose?.()
-              }}
-            >
-              <Icon size={16} />
-              <span>{label}</span>
-            </button>
-          ))}
+          {CATEGORIES.map(({ id, label }) => {
+            const Icon = ICON_BY_ID[id] || Layers
+            const count = messageCounts?.[id] || 0
+            return (
+              <button
+                key={id || 'all'}
+                className={`category-btn ${selectedCategory === id ? 'active' : ''}`}
+                onClick={() => {
+                  onSelectCategory(id)
+                  onClose?.()
+                }}
+              >
+                <Icon size={16} />
+                <span className="category-btn-label">{label}</span>
+                {count > 0 && (
+                  <span className="cat-badge" title={`${count} messages in this chat`}>
+                    {count}
+                  </span>
+                )}
+              </button>
+            )
+          })}
         </div>
       </div>
 
