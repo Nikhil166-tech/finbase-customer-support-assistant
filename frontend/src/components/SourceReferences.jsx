@@ -2,7 +2,7 @@ import { ChevronDown, ChevronRight, FileText } from 'lucide-react'
 import { useState } from 'react'
 
 export default function SourceReferences({ sources }) {
-  const [expanded, setExpanded] = useState(true)
+  const [expanded, setExpanded] = useState(false)
 
   if (!sources || sources.length === 0) return null
 
