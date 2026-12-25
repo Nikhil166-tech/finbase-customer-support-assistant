@@ -1,0 +1,28 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+
+# Environment & secrets
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Vector store (can be rebuilt from PDFs via ingest script)
+backend/vector_store/*
+!backend/vector_store/.gitkeep
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
