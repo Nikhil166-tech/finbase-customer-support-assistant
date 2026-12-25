@@ -23,7 +23,6 @@ const ICON_BY_ID = {
 export default function Sidebar({
   selectedCategory,
   onSelectCategory,
-  messageCounts,
   health,
   isOpen,
   onClose,
@@ -35,7 +34,6 @@ export default function Sidebar({
         <div className="category-list">
           {CATEGORIES.map(({ id, label }) => {
             const Icon = ICON_BY_ID[id] || Layers
-            const count = messageCounts?.[id] || 0
             return (
               <button
                 key={id || 'all'}
@@ -46,12 +44,7 @@ export default function Sidebar({
                 }}
               >
                 <Icon size={16} />
-                <span className="category-btn-label">{label}</span>
-                {count > 0 && (
-                  <span className="cat-badge" title={`${count} messages in this chat`}>
-                    {count}
-                  </span>
-                )}
+                <span>{label}</span>
               </button>
             )
           })}

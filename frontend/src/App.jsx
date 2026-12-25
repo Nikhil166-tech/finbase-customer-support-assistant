@@ -1,5 +1,5 @@
 import { AlertCircle, FileText } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ChatInput from './components/ChatInput'
 import ChatMessage from './components/ChatMessage'
 import EvaluationView from './components/EvaluationView'
@@ -49,14 +49,6 @@ export default function App() {
   const activeCategory = CATEGORY_BY_ID[selectedCategory] || CATEGORIES[0]
   const activeSession = sessionsByCategory[selectedCategory]
   const isSending = Boolean(sendingByCategory[selectedCategory])
-
-  const messageCounts = useMemo(() => {
-    const counts = {}
-    for (const cat of CATEGORIES) {
-      counts[cat.id] = sessionsByCategory[cat.id]?.messages.length || 0
-    }
-    return counts
-  }, [sessionsByCategory])
 
   const updateSession = (catId, updater) => {
     setSessionsByCategory((prev) => ({
@@ -224,7 +216,6 @@ export default function App() {
             <Sidebar
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
-              messageCounts={messageCounts}
               health={health}
               isOpen={sidebarOpen}
               onClose={() => setSidebarOpen(false)}
@@ -238,11 +229,6 @@ export default function App() {
                     {activeCategory.sourceLabel}
                   </span>
                 </div>
-                <span className="workspace-count">
-                  {activeSession.messages.length === 0
-                    ? 'New chat'
-                    : `${activeSession.messages.length} messages`}
-                </span>
               </div>
 
               <div className="chat-scroll" ref={scrollRef}>
